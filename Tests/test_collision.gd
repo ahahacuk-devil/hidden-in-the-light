@@ -146,4 +146,3 @@ func _draw() -> void:
 		_text(label, x + 58, 528, 18, tint)
 	if not done:
 		_text("Автозапуск", 808, 510, 19, MUTED, 220)
-#######

@@ -1,38 +1,29 @@
 [gd_scene format=3 uid="uid://dnt2xo6jfkbjm"]
 
-[ext_resource type="Script" uid="uid://cdchxnouyvvss" path="res://DialogueExportResource.gd" id="1_4r561"]
-[ext_resource type="Script" uid="uid://c55w66ctnstua" path="res://DialogueTextResourse.gd" id="2_i1ki5"]
+[ext_resource type="Script" uid="uid://vt6jybtcix14" path="res://Tests/test_collision.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://b8cymkcfxlwyk" path="res://scene/player.tscn" id="2"]
 
-[sub_resource type="Resource" id="Resource_nev6h"]
-script = ExtResource("2_i1ki5")
-text = "дядя"
-text_speed = 5.8
-metadata/_custom_type_script = "uid://c55w66ctnstua"
+[sub_resource type="RectangleShape2D" id="Rectangle_zone"]
+size = Vector2(260, 184)
 
-[sub_resource type="Resource" id="Resource_tf1jc"]
-script = ExtResource("2_i1ki5")
-text = "ляляляля"
-metadata/_custom_type_script = "uid://c55w66ctnstua"
+[node name="CollisionDemo" type="Node2D" unique_id=1210519843]
+script = ExtResource("1")
 
-[node name="Scene2" type="Node2D" unique_id=567094633]
+[node name="Zone" type="Area2D" parent="." unique_id=576678476]
+position = Vector2(530, 265)
 
-[node name="DialogueArea2D" parent="." unique_id=1449093265]
-activate_instant = true
-dialogue = Array[ExtResource("1_4r561")]([SubResource("Resource_nev6h"), SubResource("Resource_tf1jc")])
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Zone" unique_id=602326641]
+shape = SubResource("Rectangle_zone")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=768721572]
+[node name="Player" parent="." unique_id=1947411632 instance=ExtResource("2")]
+texture_filter = 1
+position = Vector2(136, 286)
+scale = Vector2(2.5, 2.5)
 
-[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1874775418]
-visible = false
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 2.0
-offset_top = 2.0
-offset_right = 2.0
-offset_bottom = 2.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
-
-[node name="TextBox" parent="." unique_id=607516813]
+[node name="Replay" type="Button" parent="." unique_id=2016582069]
+offset_left = 808.0
+offset_top = 486.0
+offset_right = 1028.0
+offset_bottom = 542.0
+theme_override_font_sizes/font_size = 19
+text = "Повторить  [R]"

@@ -75,3 +75,19 @@ func _update_animation(direction: Vector2) -> void:
 
 #func player():
 	#pass
+
+signal damaged(amount: int)
+signal defeated
+var health := 100
+
+func take_damage(amount: int) -> void:
+	if health <= 0 or amount <= 0:
+		return
+	health = maxi(0, health - amount)
+	damaged.emit(amount)
+	if health == 0:
+		velocity = Vector2.ZERO
+		set_physics_process(false)
+		sprite.play("idle")
+		modulate = Color("ff7777")
+		defeated.emit()
